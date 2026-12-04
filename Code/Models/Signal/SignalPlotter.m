@@ -1,0 +1,75 @@
+classdef SignalPlotter < handle
+
+    properties
+
+        signal;
+
+    end
+
+    methods
+
+        %%
+        function PlotSignal(this, figureNumberOffset)
+
+            this.PlotIQVsSampleNumber(figureNumberOffset + 1);
+            this.PlotIQVsTime        (figureNumberOffset + 2);
+
+        end
+
+        %%
+        function PlotIQVsSampleNumber(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, "IQ vs Sample Rate");
+
+            PlotFunctions.TiledLayout(2, 1, "IQ vs Sample Rate");
+
+            nexttile();
+            hold on; 
+            grid on;
+
+            plot(this.signal.I, "DisplayName", this.signal.signalName);
+
+            xlabel("Sample Number");
+            ylabel("I");
+
+            nexttile();
+            hold on; 
+            grid on;
+
+            plot(this.signal.I, "DisplayName", this.signal.signalName);
+
+            xlabel("Sample Number");
+            ylabel("Q");
+
+        end
+
+        %%
+        function PlotIQVsTime(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, "IQ vs Time");
+
+            PlotFunctions.TiledLayout(2, 1, "IQ vs Time");
+
+            nexttile();
+            hold on; 
+            grid on;
+
+            plot(this.signal.t, this.signal.I, "DisplayName", this.signal.signalName);
+
+            xlabel("Time (s)");
+            ylabel("I");
+
+            nexttile();
+            hold on; 
+            grid on;
+
+            plot(this.signal.t, this.signal.I, "DisplayName", this.signal.signalName);
+
+            xlabel("Time (s)");
+            ylabel("Q");
+
+        end
+
+    end
+
+end

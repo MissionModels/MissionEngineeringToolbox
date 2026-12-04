@@ -1,0 +1,174 @@
+classdef RangeEquationDataPlotter < handle
+
+    properties
+
+        inputs;
+        dataTable;
+
+        extraDisplayNameText;
+
+    end
+
+    properties
+
+        displayName;
+
+    end
+
+    methods
+
+        %%
+        function this = RangeEquationDataPlotter()
+
+            this.extraDisplayNameText = "";
+
+        end
+
+        %%
+        function PlotData(this, figureNumberOffset)
+
+            this.displayName = this.inputs.rfSystemName + this.extraDisplayNameText;
+
+            this.PlotSNRVsRange_dB            (figureNumberOffset + 1);
+
+            this.PlotPowerVsRange_dBW         (figureNumberOffset + 2);
+            this.PlotPowerVsRange_dBmW        (figureNumberOffset + 3);
+ 
+            this.PlotAtmosphericLossVsRange_dB(figureNumberOffset + 4);
+
+            PlotFunctions.ShowLegends();
+
+        end
+
+        %%
+        function PlotSNRVsRange_dB(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, "Signal To Noise Ratio Vs Range - dBW");
+
+            subplot(1,1,1);
+            hold on;
+            grid on;
+
+            [rangeData, rangeLabel]  = this.GetRangeData();
+
+            yData = this.dataTable.SignalToNoiseRatio_dBW;
+
+            plot(rangeData, yData, DisplayName=this.displayName);
+
+            xlabel(rangeLabel);
+            ylabel("Signal To Noise Ratio (dBW)");
+            title("Signal To Noise Ratio vs Range - dBW");
+
+        end
+
+        %%
+        function PlotPowerVsRange_dBW(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, "Powers Vs Range - dBW");
+
+            subplot(1,1,1);
+            hold on;
+            grid on;
+
+            [rangeData, rangeLabel]  = this.GetRangeData();
+
+            yData1 = this.dataTable.SignalPower_dBW;
+            yData2 = this.dataTable.NoisePower_dBW;
+
+            displayName1 = this.displayName + " : Signal";
+            displayName2 = this.displayName + " : Noise";
+
+            plot(rangeData, yData1, DisplayName=displayName1);
+
+            PlotFunctions.ColorOrderStepBack();
+
+            plot(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
+
+            xlabel(rangeLabel);
+            ylabel("Power (dBW)");
+            title("Power vs Range - dBW");
+
+        end
+
+        %%
+        function PlotPowerVsRange_dBmW(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, "Powers Vs Range - dBmW");
+
+            subplot(1,1,1);
+            hold on;
+            grid on;
+
+            [rangeData, rangeLabel]  = this.GetRangeData();
+
+            yData1 = this.dataTable.SignalPower_dBmW;
+            yData2 = this.dataTable.NoisePower_dBmW;
+
+            displayName1 = this.displayName + " : Signal";
+            displayName2 = this.displayName + " : Noise";
+
+            plot(rangeData, yData1, DisplayName=displayName1);
+
+            PlotFunctions.ColorOrderStepBack();
+
+            plot(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
+
+            xlabel(rangeLabel);
+            ylabel("Power (dBmW)");
+            title("Power vs Range - dBmW");
+
+        end
+
+        %%
+        function PlotAtmosphericLossVsRange_dB(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, "Atmospheric Loss Vs Range - dB");
+
+            subplot(1,1,1);
+            hold on;
+            grid on;
+
+            [rangeData, rangeLabel]  = this.GetRangeData();
+
+            yData1 = this.dataTable.AtmosphericLossTransmitToReceive_dB;
+            yData2 = this.dataTable.AtmosphericLossTransmitToTarget_dB;
+            yData3 = this.dataTable.AtmosphericLossTargetToReceive_dB;
+            
+            displayName1 = this.displayName + " : Total";
+            displayName2 = this.displayName + " : Tx To Target";
+            displayName3 = this.displayName + " : Target To Rx";
+
+            plot(rangeData, yData1, DisplayName=displayName1);
+
+            PlotFunctions.ColorOrderStepBack();
+
+            plot(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
+
+            PlotFunctions.ColorOrderStepBack();
+
+            plot(rangeData, yData3, DisplayName=displayName3, LineStyle="-.");
+
+            xlabel(rangeLabel);
+            ylabel("Atmospheric Loss (dB)");
+            title("Atmospheric Loss vs Range - dB");
+
+        end
+
+        %%
+        function [rangeData, rangeLabel] = GetRangeData(this)
+
+            rangeData  = this.dataTable.TargetToReceiveRange_m;
+            rangeLabel = "Range (m)";
+
+            isPlotRange_km = max(rangeData) > 5000;
+                
+            if (isPlotRange_km)
+                rangeData = rangeData / 1000.0;
+                rangeLabel = "Range (km)";
+            end
+
+        end
+
+    end
+
+end
