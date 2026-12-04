@@ -3,5 +3,6 @@ The Mission Engineering Toolbox supports designing, simulating, and analyzing mu
 
 All algorithms and data are at Unclassified level.
 
-Reference 1. US Department of Defense. Mission Engineering Guide. Version 2.0 October 1, 2023 
+US Department of Defense. Mission Engineering Guide. Version 2.0 October 1, 2023
+
 [https://ac.cto.mil/wp-content/uploads/2023/11/MEG_2_Oct2023.pdf]
