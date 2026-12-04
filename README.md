@@ -1,8 +1,7 @@
 # Mission Engineering Toolbox
-The Mission Engineering Toolbox supports designing, simulating, and analyzing multi domain missions comprising platforms, sensors and effectors as per the US DoD Mission Engineering Guide.
+Supports designing, simulating, and analyzing multi domain missions comprising platforms, sensors and effectors.
 
-All algorithms and data are at Unclassified level.
-
-US Department of Defense. Mission Engineering Guide. Version 2.0 October 1, 2023
-
+Using the US DoD Mission Engineering Guide as inspiration.  
 [https://ac.cto.mil/wp-content/uploads/2023/11/MEG_2_Oct2023.pdf]
+
+All algorithms and data are at UNCLASSIFIED level.
