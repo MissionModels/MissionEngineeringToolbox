@@ -247,15 +247,14 @@ classdef AntennaModel < handle
             %%
             d = AntennaPatternData();
 
-            d.name               = this.antennaParameters.name;
+            d.antennaName        = this.antennaParameters.antennaName;
             d.antennaPatternType = this.antennaParameters.antennaPatternType;
-            d.isAzimuthCutOnly   = this.antennaParameters.isAzimuthCutOnly;
 
             d.azimuthsDeg   = this.antennaParameters.azimuthsDeg;
             d.elevationsDeg = this.antennaParameters.elevationsDeg;
 
-            %% BRTO: replace with quick calculation to avoid generating the entire pattern:
-            %%gain_dB = this.antenna.pattern(fc, azimuths, elevations, 'CoordinateSystem', 'rectangular', 'Type', 'directivity', 'weights',  w);
+            %% BRTO: replace directivity call with quicker efield calculation followed by normalisation:
+            %%gain_dB = this.antenna.pattern(fc, d.azimuthsDeg, d.elevationsDeg, 'CoordinateSystem', 'rectangular', 'Type', 'directivity', 'weights',  this.weights);
             maximumGain_dB = this.GetMaximumGain_dB();
 
             eField = this.antenna.pattern(fc, d.azimuthsDeg, d.elevationsDeg, 'CoordinateSystem', 'rectangular', 'Type', 'efield', 'weights',  this.weights);
@@ -266,9 +265,8 @@ classdef AntennaModel < handle
                 eField  = eField.';
             end
 
-            d.name               = this.antennaParameters.name;
+            d.antennaName        = this.antennaParameters.antennaName;
             d.antennaPatternType = this.antennaParameters.antennaPatternType;
-            d.isAzimuthCutOnly   = this.antennaParameters.isAzimuthCutOnly;
 
             d.azimuthsDeg   = this.antennaParameters.azimuthsDeg;
             d.elevationsDeg = this.antennaParameters.elevationsDeg;
@@ -321,16 +319,16 @@ classdef AntennaModel < handle
         end
 
         %%
-        function PlotAntennaPattern(this, figureNumberOffset)
-
-            %%this.PlotAntennaArrayGeometry(figureNumberOffset+1, false);
-            this.PlotAntennaArrayGeometry(figureNumberOffset+1, true);
-
-            this.PlotAntennaElementPattern(figureNumberOffset+3);
+        function PlotAntennaPattern(this, figureNumberOffset, figureNumberOffset2, figureNumberOffset3)
 
             if (~isempty(this.antennaPatternData))
-                this.PlotAntennaPatternData(figureNumberOffset+100);
+                this.PlotAntennaPatternData(figureNumberOffset2, figureNumberOffset3);
             end
+
+            %this.PlotAntennaArrayGeometry(figureNumberOffset+1, false);
+            this.PlotAntennaArrayGeometry(figureNumberOffset+2, true);
+
+            this.PlotAntennaElementPattern(figureNumberOffset+3);
 
             PlotFunctions.ShowLegends();
 
@@ -339,9 +337,21 @@ classdef AntennaModel < handle
         %%
         function PlotAntennaArrayGeometry(this, figureNumber, isShowTaper)
 
-            PlotFunctions.Figure(figureNumber, 'Antenna Array Geometry');
+            % if (isShowTaper)
+            %     isShowTaperString = ' : Taper Shown';
+            % else
+            %     isShowTaperString = ' : Taper Hidden';
+            % end
 
-            viewArray(this.antenna, 'ShowTaper' ,isShowTaper);
+            isShowTaperString = '';
+
+            figureTitle = ['Antenna Array Geometry', isShowTaperString];
+
+            PlotFunctions.Figure(figureNumber, figureTitle);
+
+            viewArray(this.antenna, 'ShowTaper', isShowTaper);
+
+            title(this.antennaParameters.antennaName);
 
         end
 
@@ -359,18 +369,34 @@ classdef AntennaModel < handle
             azCut = resp(elIndex,:);
             elCut = resp(:,azIndex);
 
+            displayName = this.antennaParameters.antennaName;
+
             PlotFunctions.Figure(figureNumber, 'Antenna Element Pattern');
 
-            subplot(1,1,1);
+            subplot(2,1,1);
             hold on;
             grid on;
 
-            plot(azAngles, azCut, 'DisplayName', 'Az Cut');
-            plot(elAngles, elCut, 'DisplayName', 'El Cut');
+            plot(azAngles, azCut, 'DisplayName', displayName);
 
             xlabel('Angle (deg)');
             ylabel('Directivity (dB)');
-            title('Directivity vs Angle');
+            title('Az Cut vs Angle');
+
+            axis([-90,90,-35,15]);
+
+            aa = gca;
+            aa.XTick = -90:30:90;
+
+            subplot(2,1,2);
+            hold on;
+            grid on;
+
+            plot(elAngles, elCut, 'DisplayName', displayName);
+
+            xlabel('Angle (deg)');
+            ylabel('Directivity (dB)');
+            title('El Cut vs Angle');
 
             axis([-90,90,-35,15]);
 
@@ -380,9 +406,9 @@ classdef AntennaModel < handle
         end
 
         %%
-        function PlotAntennaPatternData(this, figureNumberOffset)
+        function PlotAntennaPatternData(this, figureNumberOffset, figureNumberOffset2)
 
-            this.antennaPatternData.PlotData(figureNumberOffset);
+            this.antennaPatternData.PlotData(figureNumberOffset, figureNumberOffset2);
 
         end
 

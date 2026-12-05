@@ -2,7 +2,7 @@ classdef AntennaParameters
     
     properties
         
-        name;
+        antennaName;
         antennaPatternType;
         
         rfFrequency;
@@ -41,9 +41,6 @@ classdef AntennaParameters
         %%
         isUseManualWindowWeights;
         manualWindowWeights;
-
-        %%
-        isAzimuthCutOnly;
         
     end
     
@@ -91,8 +88,6 @@ classdef AntennaParameters
             this.isUseManualWeights = false;
             
             this.isUseManualWindowWeights = false;
-
-            this.isAzimuthCutOnly = false;
             
         end
         

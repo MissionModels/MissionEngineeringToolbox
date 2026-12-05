@@ -13,21 +13,25 @@ classdef AntennaPatternDataPlotter < handle
     methods
 
         %%
-        function PlotData(this, figureNumberOffset)
+        function PlotData(this, figureNumberOffset, figureNumberOffset2)
+
+            if (nargin < 3)
+                figureNumberOffset2 = 0;
+            end
 
             if (nargin < 2)
-                figureNumberOffset = 0;
+                figureNumberOffset  = 0;
             end
 
-            if (~this.antennaPatternData.isAzimuthCutOnly)
-                this.PlotAntennaGainContour(figureNumberOffset+1);
+            this.PlotAntennaGainContour(figureNumberOffset2+1);
+
+            if (this.antennaPatternData.isShowAzimuthCut)
+                %%this.PlotAntennaGainAzimuthCut          (figureNumberOffset+2);
+                this.PlotAntennaGainAzimuthCutNormalised(figureNumberOffset+3);
+                %%this.PlotAntennaPhaseAzimuthCut         (figureNumberOffset+4);
             end
 
-            %%this.PlotAntennaGainAzimuthCut          (figureNumberOffset+2);
-            this.PlotAntennaGainAzimuthCutNormalised(figureNumberOffset+3);
-            %%this.PlotAntennaPhaseAzimuthCut         (figureNumberOffset+4);
-
-            if (~this.antennaPatternData.isAzimuthCutOnly)
+            if (this.antennaPatternData.isShowElevationCut)
                 %%this.PlotAntennaGainElevationCut          (figureNumberOffset+5);
                 this.PlotAntennaGainElevationCutNormalised(figureNumberOffset+6);
                 %%this.PlotAntennaPhaseElevationCut         (figureNumberOffset+7);
@@ -54,7 +58,9 @@ classdef AntennaPatternDataPlotter < handle
             xlabel('Azimuth (deg)');
             ylabel('Elevation (deg)');
 
-            titleString = StringFunctions.FormatString('Normalised Gain (dB), Maximum Gain = {1}dB', ap.maximumGain_dB);
+            titleString{1} = this.antennaPatternData.antennaName;
+            titleString{2} = StringFunctions.FormatString('Normalised Gain (dB), Maximum Gain = {1}dB', ap.maximumGain_dB);
+
             title(titleString);
 
         end
@@ -75,7 +81,7 @@ classdef AntennaPatternDataPlotter < handle
 
             azimuthData = ap.gain_dB(elevationIndex, :);
 
-            displayName = this.antennaPatternData.name;
+            displayName = this.antennaPatternData.antennaName;
 
             plot(this.antennaPatternData.azimuths, azimuthData, 'DisplayName', displayName);
 
@@ -101,13 +107,13 @@ classdef AntennaPatternDataPlotter < handle
 
             azimuthData = this.antennaPatternData.normalisedGain_dB(elevationIndex, :);
 
-            displayName = StringFunctions.FormatString('{1}, Max Gain = {2}dB', {this.antennaPatternData.name, this.antennaPatternData.maximumGain_dB});
+            displayName = StringFunctions.FormatString('{1}, Max Gain = {2}dB', {this.antennaPatternData.antennaName, this.antennaPatternData.maximumGain_dB});
 
             plot(ap.azimuthsDeg, azimuthData, 'DisplayName', displayName);
 
             xlabel('Azimuth (deg)');
             ylabel('Gain (dB)');
-            title(['Normalised Gain (dB) - ', ap.antennaPatternTypeName]);
+            title('Azimuth Cut - Normalised Gain (dB)');
 
         end
 
@@ -179,13 +185,13 @@ classdef AntennaPatternDataPlotter < handle
 
             elevationData = ap.normalisedGain_dB(:, azimuthIndex);
 
-            displayName = StringFunctions.FormatString('{1}, Max Gain = {2}dB', {ap.name, ap.maximumGain_dB});
+            displayName = StringFunctions.FormatString('{1}, Max Gain = {2}dB', {ap.antennaName, ap.maximumGain_dB});
 
             plot(ap.elevationsDeg, elevationData, 'DisplayName', displayName);
 
             xlabel('Elevation (deg)');
             ylabel('Gain (dB)');
-            title(['Normalised Gain (dB) - ', ap.antennaPatternTypeName]);
+            title('Elevation Cut - Normalised Gain (dB)');
 
         end
 
@@ -207,7 +213,7 @@ classdef AntennaPatternDataPlotter < handle
 
             phase = angle(elevationData);
 
-            displayName = ap.name;
+            displayName = ap.antennaName;
 
             plot(ap.elevations, phase, 'DisplayName', displayName);
 

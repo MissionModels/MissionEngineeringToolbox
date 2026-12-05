@@ -2,7 +2,7 @@ classdef AntennaPatternData < handle
 
     properties
 
-        name;
+        antennaName;
         antennaPatternType;
 
         azimuthsDeg;
@@ -36,7 +36,8 @@ classdef AntennaPatternData < handle
         azimuthBeamWidth;
         elevationBeamWidth;
 
-        isAzimuthCutOnly;
+        isShowAzimuthCut;
+        isShowElevationCut;
 
         azimuthPSLR_dB;
         azimuthISLR_dB;
@@ -61,7 +62,8 @@ classdef AntennaPatternData < handle
         %%
         function this = AntennaPatternData()
 
-            this.isAzimuthCutOnly     = false;
+            this.isShowAzimuthCut     = true;
+            this.isShowElevationCut   = true;
             this.normalisedGainMin_dB = -80.0;
             this.beamwidthLevel_dB    = -3;
 
@@ -77,13 +79,13 @@ classdef AntennaPatternData < handle
         end
 
         %%
-        function PlotData(this, figureNumberOffset)
+        function PlotData(this, figureNumberOffset, figureNumberOffset2)
 
             plotter = AntennaPatternDataPlotter();
 
             plotter.antennaPatternData = this;
 
-            plotter.PlotData(figureNumberOffset);
+            plotter.PlotData(figureNumberOffset, figureNumberOffset2);
 
         end
 
