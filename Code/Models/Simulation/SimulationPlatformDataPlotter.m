@@ -74,7 +74,7 @@ classdef SimulationPlatformDataPlotter < handle
 
                 ps = this.simulationPlatformData.platformSettings{i};
 
-                h = geoplot(this.axes, t.Latitude_deg, t.Longitude_deg, Marker="square", MarkerSize=15, Color=ps.color, DisplayName=ps.platformName);
+                h = geoplot(this.axes, t.Latitude_deg, t.Longitude_deg, Marker="square", MarkerSize=15, Color=ps.platformColor, DisplayName=ps.platformName);
 
                 this.platformHandlesCurrent{i} = h;
 
@@ -105,7 +105,7 @@ classdef SimulationPlatformDataPlotter < handle
 
                 ps = this.simulationPlatformData.platformSettings{i};
 
-                h = geoplot(this.axes, t.Latitude_deg, t.Longitude_deg, Marker="none", MarkerSize=15, Color=ps.color, DisplayName=ps.platformName);
+                h = geoplot(this.axes, t.Latitude_deg, t.Longitude_deg, Marker="none", MarkerSize=15, Color=ps.platformColor, DisplayName=ps.platformName);
 
                 this.platformHandlesLookback{i} = h;
 
@@ -136,7 +136,7 @@ classdef SimulationPlatformDataPlotter < handle
 
                 ps = this.simulationPlatformData.platformSettings{i};
 
-                h = geoplot(this.axes, t.Latitude_deg, t.Longitude_deg, Marker="none", MarkerSize=15, Color=ps.color, DisplayName=ps.platformName, LineStyle="--");
+                h = geoplot(this.axes, t.Latitude_deg, t.Longitude_deg, Marker="none", MarkerSize=15, Color=ps.platformColor, DisplayName=ps.platformName, LineStyle="--");
 
                 this.platformHandlesLookahead{i} = h;
 

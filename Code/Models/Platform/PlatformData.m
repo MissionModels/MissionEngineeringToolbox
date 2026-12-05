@@ -1,4 +1,4 @@
-classdef PlatformData < matlab.mixin.Copyable
+classdef PlatformData < handle
 
     properties
 

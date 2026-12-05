@@ -22,8 +22,4 @@ classdef PlatformSettings < handle
 
     end
 
-    methods
-
-    end
-
 end

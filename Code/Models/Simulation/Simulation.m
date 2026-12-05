@@ -151,7 +151,7 @@ classdef Simulation < handle
                 pd.platformIds(i)        = p.platformSettings.platformId;
                 pd.platformNames{i}      = p.platformSettings.platformName;
                 pd.platformSettings{i}   = p.platformSettings;
-                pd.platformDataTables{i} = this.platformManager.platformList.platforms{i}.platformDataTable;
+                pd.platformDataTables{i} = this.platformManager.platformList.platforms{i}.platformData.platformDataTable;
 
             end
 

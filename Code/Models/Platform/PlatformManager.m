@@ -19,8 +19,6 @@ classdef PlatformManager < handle
         %%
         function this = PlatformManager()
 
-            this.platformList = PlatformList();
-
         end
 
         %%
@@ -44,6 +42,8 @@ classdef PlatformManager < handle
 
         %%
         function Initialise(this, time_s)
+
+            this.platformList = PlatformList();
 
             this.InitialisePlatformTimes();
 
