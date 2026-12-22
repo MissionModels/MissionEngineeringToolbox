@@ -8,7 +8,7 @@ classdef PlatformManager < handle
 
     properties
 
-        platformTimes_s;
+        numberOfRows;
 
         platformList;
 
@@ -18,25 +18,6 @@ classdef PlatformManager < handle
 
         %%
         function this = PlatformManager()
-
-        end
-
-        %%
-        function Run(this)
-
-            time_s = this.simulationSettings.timeStart_s;
-
-            this.Initialise(time_s);
-
-            for i=1:numel(this.platformTimes_s)
-
-                time_s = this.platformTimes_s(i);
-
-                this.Update(time_s);
-
-            end
-
-            this.Finalise(time_s);
 
         end
 
@@ -92,7 +73,9 @@ classdef PlatformManager < handle
 
             ss = this.simulationSettings;
 
-            this.platformTimes_s = ss.timeStart_s:ss.timeStepPlatform_s:ss.timeEnd_s;
+            platformTimes_s = ss.timeStart_s:ss.timeStepPlatform_s:ss.timeEnd_s;
+
+            this.numberOfRows = numel(platformTimes_s);
             
         end
 
@@ -102,9 +85,8 @@ classdef PlatformManager < handle
             p = Platform;
 
             p.platformSettings = platformSettings;
-            p.platformTimes_s  = this.platformTimes_s;
 
-            p.Initialise(time_s);
+            p.Initialise(time_s, this.numberOfRows);
 
             this.platformList.Add(p);
 

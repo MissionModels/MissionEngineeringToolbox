@@ -17,6 +17,8 @@ classdef Scenario < handle
         times_s;
         time_s;
 
+        updateCounterMax;
+
     end
 
     methods
@@ -64,9 +66,20 @@ classdef Scenario < handle
             ss = this.simulationSettings;
 
             %%
+            lla = LLA(ss.latitudeOrigin_deg, ss.longitudeOrigin_deg);
+
+            dateTimeOrigin = datetime(ss.dateTimeOrigin, "TimeZone", "UTC", "Format", "dd-MMM-uuuu HH:mm:ss.SSS");
+
+            SystemGlobals.SetDateTimeOrigin(dateTimeOrigin);
+            SystemGlobals.SetLLAOrigin(lla);
+
+            %%
             this.times_s = ss.timeStart_s:ss.timeStepPlatform_s:ss.timeEnd_s;
 
             this.time_s = this.times_s(1);
+
+            %%
+            this.updateCounterMax = round(ss.displayTimeStep_s / ss.timeStepPlatform_s);
 
             %%
             pm = PlatformManager();
@@ -104,8 +117,8 @@ classdef Scenario < handle
 
                 this.time_s = this.times_s(i);
 
-                if (mod(updateCounter, 100) == 0)
-                    Log.Information(2, "Time = {1}s", num2str(this.time_s, "%06.2f"));
+                if (mod(updateCounter, this.updateCounterMax) == 0)
+                    Log.Information(2, "Time = {1}s", sprintf("%7.2f", this.time_s));
                 end
 
                 this.platformManager.Update(this.time_s);

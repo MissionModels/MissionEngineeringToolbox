@@ -27,8 +27,8 @@ classdef PlatformData < handle
         %%
         function this = PlatformData()
 
-            this.numberOfRows    = 10000.0;
-            this.numberOfColumns = 51;
+            this.numberOfRows    = 10000;
+            this.numberOfColumns = 52;
 
         end
 
@@ -140,7 +140,8 @@ classdef PlatformData < handle
 
             x(50) = 0.0;
             x(51) = 0.0;
-            
+            x(52) = 0.0;
+
         end
 
         %%
@@ -151,6 +152,16 @@ classdef PlatformData < handle
             dataArray = this.platformDataArray(1:this.rowIndex, :);
 
             t = array2table(dataArray, VariableNames=variableNames);
+
+            datetimeOrigin = SystemGlobals.dateTimeOrigin.dateTime;
+
+            posixTimeOrigin = posixtime(datetimeOrigin);
+
+            t.PlatformName    = string(t.PlatformName);
+            t.PlatformName(:) = this.platformSettings.platformName;
+
+            t.SimulationTimePosix_s  = posixTimeOrigin + t.SimulationTime_s;
+            t.SimulationDateTime_UTC =  datetimeOrigin + seconds(t.SimulationTime_s);
 
         end
         
@@ -225,8 +236,9 @@ classdef PlatformData < handle
             names{48} = 'AltitudeDemand_ft';
             names{49} = 'AltitudeDemand_FL';
 
-            names{50} = 'RangeToGo_m';
-            names{51} = 'TimeToGo_s';
+            names{50} = 'TargetPlatformId';
+            names{51} = 'RangeToGo_m';
+            names{52} = 'TimeToGo_s';
 
         end
 

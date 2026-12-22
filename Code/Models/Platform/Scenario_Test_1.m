@@ -8,18 +8,14 @@ profile on;
 ss = SimulationSettings();
 
 %%
+ss.simulationName       = "Simulation 1";
+ss.dateTimeOrigin       = "31-Dec-2026 23:59:00";
+ss.latitudeOrigin_deg   =  55.0;
+ss.longitudeOrigin_deg  =  11.0;
 ss.timeStart_s          =  10.0;
-ss.timeEnd_s            = 610.0;
+ss.timeEnd_s            = 350.0;
 ss.timeStepPlatform_s   =   0.1;
-ss.timeStepFlightpath_s =   0.1;
-
-%%
-dateTime = datetime("now");
-lla      = LLA(55.0, 11.0);
-
-%%
-SystemGlobals.SetDateTimeOrigin(dateTime);
-SystemGlobals.SetLLAOrigin(lla);
+ss.displayTimeStep_s    =  10.0;
 
 %%
 ps1 = PlatformSettings;
@@ -45,12 +41,15 @@ scenario = Scenario();
 scenario.simulationSettings = ss;
 scenario.platformSettings   = ps;
 
-scenario.isPlotData         = false;
-scenario.figureNumberOffset = 1000;
-
 %%
 profile on;
 
 scenario.Run();
 
 profile report;
+
+%%
+scenario.isPlotData         = true;
+scenario.figureNumberOffset = 1000;
+
+scenario.PlotData();

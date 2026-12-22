@@ -13,7 +13,6 @@ classdef SimulationSettings < handle
         timeEnd_s;
 
         timeStepPlatform_s;
-        timeStepFlightpath_s;
 
         displayTimeStep_s;
 

@@ -26,22 +26,24 @@ classdef PlatformDataPlotter < handle
             this.numberOfPlatforms = numel(this.platformData);
 
             this.displayNames = this.GetDisplayNames();
-
-            this.PlotPlanViewLLA                  (figureNumberOffset +  1);
-            this.PlotPlanViewNED_m                (figureNumberOffset +  2);
+            
+            % this.PlotPlanViewLLA                  (figureNumberOffset +  1);
+            % this.PlotPlanViewNED_m                (figureNumberOffset +  2);
 
             this.PlotPositionLLAVsTime            (figureNumberOffset + 11);
-            this.PlotPositionNEDVsTime            (figureNumberOffset + 12);
-            this.PlotAccelerationNEDVsTime        (figureNumberOffset + 13);
-            this.PlotAccelerationTBAVsTime        (figureNumberOffset + 14);
-            this.PlotAttitudeAnglesVsTime         (figureNumberOffset + 15);
-            this.PlotAttitudeRatesVsTime          (figureNumberOffset + 16);
+            % this.PlotPositionNEDVsTime            (figureNumberOffset + 12);
+            % this.PlotAccelerationNEDVsTime        (figureNumberOffset + 13);
+            % this.PlotAccelerationTBAVsTime        (figureNumberOffset + 14);
+            % this.PlotAttitudeAnglesVsTime         (figureNumberOffset + 15);
+            % this.PlotAttitudeRatesVsTime          (figureNumberOffset + 16);
+            % 
+            % this.PlotAutopilotAngleDemandsVsTime  (figureNumberOffset + 21);
+            % this.PlotAutopilotAltitudeDemandVsTime(figureNumberOffset + 22);
+            % this.PlotAutopilotSpeedDemandVsTime   (figureNumberOffset + 23);
+            % 
+            % this.PlotRangeToGoVsTime              (figureNumberOffset + 31);
 
-            this.PlotAutopilotAngleDemandsVsTime  (figureNumberOffset + 21);
-            this.PlotAutopilotAltitudeDemandVsTime(figureNumberOffset + 22);
-            this.PlotAutopilotSpeedDemandVsTime   (figureNumberOffset + 23);
-
-            this.PlotRangeToGoVsTime              (figureNumberOffset + 31);
+            this.PlotPositionLLAVsDateTime        (figureNumberOffset + 101);
 
             %%PlotFunctions.ShowLegends();
             %%PlotFunctions.LinkAxes();
@@ -723,6 +725,66 @@ classdef PlatformDataPlotter < handle
             xlabel('Time (s)');
             ylabel('Time To Go (m)');
             title('Time To Go vs Time');
+
+        end
+
+    end
+
+    methods
+
+        %%
+        function PlotPositionLLAVsDateTime(this, figureNumber)
+
+            PlotFunctions.Figure(figureNumber, 'Position LLA Vs Time');
+
+            for i=1:this.numberOfPlatforms
+
+                data        = this.platformData{i}.platformDataTable;
+                displayName = this.displayNames{i};
+
+                this.PlotPositionLLAVsDateTimeSingle(data, displayName);
+
+            end
+
+            PlotFunctions.SetNumberFormatForFigure();
+
+        end
+
+        %%
+        function PlotPositionLLAVsDateTimeSingle(this, data, displayName)
+
+            %%
+            subplot(3,1,1);
+            hold on;
+            grid on;
+
+            plot(data.SimulationDateTime_UTC, data.Latitude_deg, 'DisplayName', displayName);
+
+            xlabel('Date Time');
+            ylabel('Latitude (deg)');
+            title('Latitude vs Time');
+
+            %%
+            subplot(3,1,2);
+            hold on;
+            grid on;
+
+            plot(data.SimulationDateTime_UTC, data.Longitude_deg, 'DisplayName', displayName);
+
+            xlabel('Date Time');
+            ylabel('Longitude (deg)');
+            title('Longitude vs Time');
+
+            %%
+            subplot(3,1,3);
+            hold on;
+            grid on;
+
+            plot(data.SimulationDateTime_UTC, data.Altitude_m, 'DisplayName', displayName);
+
+            xlabel('Date Time');
+            ylabel('Altitude (m)');
+            title('Altitude vs Time');
 
         end
 
