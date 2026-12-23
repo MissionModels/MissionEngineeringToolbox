@@ -31,7 +31,7 @@ ps2 = PlatformSettings;
 ps2.platformId         = 1002;
 ps2.platformName       = "Platform_2";
 ps2.initialPositionNED = [ 20000.0, -10000.0, -8000.0]';
-ps2.initialVelocityNED = [  -200.0,   -100.0,    10.0]';
+ps2.initialVelocityNED = [  -250.0,   -100.0,   -20.0]';
 
 ps = {ps1, ps2};
 
@@ -49,7 +49,11 @@ scenario.Run();
 profile report;
 
 %%
+profile on;
+
 scenario.isPlotData         = true;
 scenario.figureNumberOffset = 1000;
 
 scenario.PlotData();
+
+profile report;

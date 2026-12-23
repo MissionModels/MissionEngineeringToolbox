@@ -27,6 +27,13 @@ classdef MathFunctions < handle
 
         end
 
+        %%
+        function value = GetFlightLevelFromAltitudeInFeet(altitude_ft)
+
+            value = round(altitude_ft / 100.0);
+
+        end
+
     end
 
 end

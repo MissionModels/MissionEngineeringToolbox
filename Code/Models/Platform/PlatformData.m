@@ -28,7 +28,7 @@ classdef PlatformData < handle
         function this = PlatformData()
 
             this.numberOfRows    = 10000;
-            this.numberOfColumns = 52;
+            this.numberOfColumns = 55;
 
         end
 
@@ -83,7 +83,7 @@ classdef PlatformData < handle
             x( 8) = fd.positionLLA(3);
 
             x( 9) = fd.positionLLA(3) * PhysicalConstants.M_TO_FT;
-            x(10) = 0.0;
+            x(10) = MathFunctions.GetFlightLevelFromAltitudeInFeet(x(9));
 
             x(11) = fd.positionNED(1);
             x(12) = fd.positionNED(2);
@@ -95,52 +95,55 @@ classdef PlatformData < handle
 
             x(17) = MathFunctions.GetTotalSpeed (fd.velocityNED(1), fd.velocityNED(2), fd.velocityNED(3));
             x(18) = MathFunctions.GetGroundSpeed(fd.velocityNED(1), fd.velocityNED(2));
+            x(19) = -x(16);
 
-            x(19) = x(17) * PhysicalConstants.MS_TO_KPH;
-            x(20) = x(18) * PhysicalConstants.MS_TO_KPH;
+            x(20) = x(17) * PhysicalConstants.MS_TO_KPH;
+            x(21) = x(18) * PhysicalConstants.MS_TO_KPH;
+            x(22) = x(19) * PhysicalConstants.MS_TO_KPH;
 
-            x(21) = x(17) * PhysicalConstants.MS_TO_KTS;
-            x(22) = x(18) * PhysicalConstants.MS_TO_KTS;
+            x(23) = x(17) * PhysicalConstants.MS_TO_KTS;
+            x(24) = x(18) * PhysicalConstants.MS_TO_KTS;
+            x(25) = x(19) * PhysicalConstants.MS_TO_KTS;
 
-            x(23) = fd.accelerationNED(1);
-            x(24) = fd.accelerationNED(2);
-            x(25) = fd.accelerationNED(3);
+            x(26) = fd.accelerationNED(1);
+            x(27) = fd.accelerationNED(2);
+            x(28) = fd.accelerationNED(3);
 
-            x(26) = fd.accelerationNED(1) * PhysicalConstants.MS2_TO_G;
-            x(27) = fd.accelerationNED(2) * PhysicalConstants.MS2_TO_G;
-            x(28) = fd.accelerationNED(3) * PhysicalConstants.MS2_TO_G;
+            x(29) = fd.accelerationNED(1) * PhysicalConstants.MS2_TO_G;
+            x(30) = fd.accelerationNED(2) * PhysicalConstants.MS2_TO_G;
+            x(31) = fd.accelerationNED(3) * PhysicalConstants.MS2_TO_G;
 
-            x(29) = fd.accelerationTBA(1);
-            x(30) = fd.accelerationTBA(2);
-            x(31) = fd.accelerationTBA(3);
+            x(32) = fd.accelerationTBA(1);
+            x(33) = fd.accelerationTBA(2);
+            x(34) = fd.accelerationTBA(3);
 
-            x(32) = fd.accelerationTBA(1) * PhysicalConstants.MS2_TO_G;
-            x(33) = fd.accelerationTBA(2) * PhysicalConstants.MS2_TO_G;
-            x(34) = fd.accelerationTBA(3) * PhysicalConstants.MS2_TO_G;
+            x(35) = fd.accelerationTBA(1) * PhysicalConstants.MS2_TO_G;
+            x(36) = fd.accelerationTBA(2) * PhysicalConstants.MS2_TO_G;
+            x(37) = fd.accelerationTBA(3) * PhysicalConstants.MS2_TO_G;
 
-            x(35) = fd.attitudeAngles(1);
-            x(36) = fd.attitudeAngles(2);
-            x(37) = fd.attitudeAngles(3);
+            x(38) = fd.attitudeAngles(1);
+            x(39) = fd.attitudeAngles(2);
+            x(40) = fd.attitudeAngles(3);
 
-            x(38) = fd.attitudeRates(1);
-            x(39) = fd.attitudeRates(2);
-            x(40) = fd.attitudeRates(3);
+            x(41) = fd.attitudeRates(1);
+            x(42) = fd.attitudeRates(2);
+            x(43) = fd.attitudeRates(3);
 
-            x(41) = 0.0;
-            x(42) = 0.0;
-            x(43) = 0.0;
+            x(44) = 0.0;
+            x(45) = 0.0;
+            x(46) = 0.0;
 
-            x(44)  = 0.0;
-            x(45) = x(44) * PhysicalConstants.MS_TO_KPH;
-            x(46) = x(44) * PhysicalConstants.MS_TO_KTS;
-
-            x(47) = 0.0;
-            x(48) = 0.0;
-            x(49) = 0.0;
+            x(47)  = 0.0;
+            x(48) = x(44) * PhysicalConstants.MS_TO_KPH;
+            x(49) = x(44) * PhysicalConstants.MS_TO_KTS;
 
             x(50) = 0.0;
             x(51) = 0.0;
             x(52) = 0.0;
+
+            x(53) = 0.0;
+            x(54) = 0.0;
+            x(55) = 0.0;
 
         end
 
@@ -193,52 +196,55 @@ classdef PlatformData < handle
 
             names{17} = 'TotalSpeed_ms';
             names{18} = 'GroundSpeed_ms';
+            names{19} = 'VerticalSpeed_ms';
 
-            names{19} = 'TotalSpeed_kph';
-            names{20} = 'GroundSpeed_kph';
+            names{20} = 'TotalSpeed_kph';
+            names{21} = 'GroundSpeed_kph';
+            names{22} = 'VerticalSpeed_kph';
 
-            names{21} = 'TotalSpeed_kts';
-            names{22} = 'GroundSpeed_kts';
+            names{23} = 'TotalSpeed_kts';
+            names{24} = 'GroundSpeed_kts';
+            names{25} = 'VerticalSpeed_kts';
 
-            names{23} = 'AccelerationNorth_ms2';
-            names{24} = 'AccelerationEast_ms2';
-            names{25} = 'AccelerationDown_ms2';
+            names{26} = 'AccelerationNorth_ms2';
+            names{27} = 'AccelerationEast_ms2';
+            names{28} = 'AccelerationDown_ms2';
 
-            names{26} = 'AccelerationNorth_g';
-            names{27} = 'AccelerationEast_g';
-            names{28} = 'AccelerationDown_g';
+            names{29} = 'AccelerationNorth_g';
+            names{30} = 'AccelerationEast_g';
+            names{31} = 'AccelerationDown_g';
 
-            names{29} = 'AccelerationAxial_ms2';
-            names{30} = 'AccelerationLateral_ms2';
-            names{31} = 'AccelerationVertical_ms2';
+            names{32} = 'AccelerationAxial_ms2';
+            names{33} = 'AccelerationLateral_ms2';
+            names{34} = 'AccelerationVertical_ms2';
 
-            names{32} = 'AccelerationAxial_g';
-            names{33} = 'AccelerationLateral_g';
-            names{34} = 'AccelerationVertical_g';
+            names{35} = 'AccelerationAxial_g';
+            names{36} = 'AccelerationLateral_g';
+            names{37} = 'AccelerationVertical_g';
 
-            names{35} = 'HeadingAngle_deg';
-            names{36} = 'PitchAngle_deg';
-            names{37} = 'BankAngle_deg';
+            names{38} = 'HeadingAngle_deg';
+            names{39} = 'PitchAngle_deg';
+            names{40} = 'BankAngle_deg';
 
-            names{38} = 'HeadingRate_degs';
-            names{39} = 'PitchRate_degs';
-            names{40} = 'BankRate_degs';
+            names{41} = 'HeadingRate_degs';
+            names{42} = 'PitchRate_degs';
+            names{43} = 'BankRate_degs';
 
-            names{41} = 'HeadingAngleDemand_deg';
-            names{42} = 'PitchAngleDemand_deg';
-            names{43} = 'BankAngleDemand_deg';
+            names{44} = 'HeadingAngleDemand_deg';
+            names{45} = 'PitchAngleDemand_deg';
+            names{46} = 'BankAngleDemand_deg';
 
-            names{44} = 'TotalSpeedDemand_ms';
-            names{45} = 'TotalSpeedDemand_kph';
-            names{46} = 'TotalSpeedDemand_kts';
+            names{47} = 'TotalSpeedDemand_ms';
+            names{48} = 'TotalSpeedDemand_kph';
+            names{49} = 'TotalSpeedDemand_kts';
 
-            names{47} = 'AltitudeDemand_m';
-            names{48} = 'AltitudeDemand_ft';
-            names{49} = 'AltitudeDemand_FL';
+            names{50} = 'AltitudeDemand_m';
+            names{51} = 'AltitudeDemand_ft';
+            names{52} = 'AltitudeDemand_FL';
 
-            names{50} = 'TargetPlatformId';
-            names{51} = 'RangeToGo_m';
-            names{52} = 'TimeToGo_s';
+            names{53} = 'TargetPlatformId';
+            names{54} = 'RangeToGo_m';
+            names{55} = 'TimeToGo_s';
 
         end
 

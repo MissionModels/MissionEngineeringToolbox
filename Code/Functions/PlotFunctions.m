@@ -17,6 +17,22 @@ classdef PlotFunctions < handle
         end
 
         %%
+        function SetFigureVisibility(value)
+
+            set(0, 'DefaultFigureVisible', value);
+
+        end
+
+        %%
+        function ShowFigures()
+
+            figures = PlotFunctions.FindAllFigures();
+
+            set(figures, 'Visible', 'on');
+
+        end
+
+        %%
         function isFigureExists = IsFigureExists(figureNumber)
 
             isFigureExists = isgraphics(figureNumber, 'figure');
@@ -26,14 +42,14 @@ classdef PlotFunctions < handle
         %%
         function figures = FindAllFigures()
 
-            figures = findall(0, 'type','figure');
+            figures = findall(0, 'type', 'figure');
 
         end
 
         %%
         function [figures, figureNumbers] = FindAllFiguresSorted()
 
-            figures = findall(0, 'type','figure');
+            figures = findall(0, 'type', 'figure');
 
             numberOfFigures = numel(figures);
 
@@ -231,9 +247,21 @@ classdef PlotFunctions < handle
                 m = 1;
             end
 
-            t = tiledlayout(m, n, "Padding", "tight", "TileSpacing", "tight");
+            %%t = tiledlayout(m, n, "Padding", "tight", "TileSpacing", "tight");
+
+            t = tiledlayout(m, n);
 
             t.Title.String = title;
+
+        end
+
+        %%
+        function NextTile()
+
+            nexttile();
+
+            hold on;
+            grid on;
 
         end
 

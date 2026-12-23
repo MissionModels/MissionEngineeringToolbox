@@ -97,6 +97,8 @@ classdef PlatformManager < handle
 
             plotter = PlatformDataPlotter();
 
+            plotter.simulationName = this.simulationSettings.simulationName;
+
             numberOfPlatforms = this.platformList.numberOfPlatforms;
 
             platformData = cell(numberOfPlatforms, 1);

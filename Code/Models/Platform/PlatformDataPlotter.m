@@ -2,6 +2,7 @@ classdef PlatformDataPlotter < handle
 
     properties
 
+        simulationName;
         platformData;
 
     end
@@ -23,30 +24,42 @@ classdef PlatformDataPlotter < handle
         %%
         function PlotData(this, figureNumberOffset)
 
+            %%
             this.numberOfPlatforms = numel(this.platformData);
 
             this.displayNames = this.GetDisplayNames();
-            
-            % this.PlotPlanViewLLA                  (figureNumberOffset +  1);
-            % this.PlotPlanViewNED_m                (figureNumberOffset +  2);
 
+            %% Plan Views
+            this.PlotPlanViewLLA                  (figureNumberOffset +  1);
+            this.PlotPlanViewNED_m                (figureNumberOffset +  2);
+
+            %% Data vs Time
             this.PlotPositionLLAVsTime            (figureNumberOffset + 11);
-            % this.PlotPositionNEDVsTime            (figureNumberOffset + 12);
-            % this.PlotAccelerationNEDVsTime        (figureNumberOffset + 13);
-            % this.PlotAccelerationTBAVsTime        (figureNumberOffset + 14);
-            % this.PlotAttitudeAnglesVsTime         (figureNumberOffset + 15);
-            % this.PlotAttitudeRatesVsTime          (figureNumberOffset + 16);
-            % 
-            % this.PlotAutopilotAngleDemandsVsTime  (figureNumberOffset + 21);
-            % this.PlotAutopilotAltitudeDemandVsTime(figureNumberOffset + 22);
-            % this.PlotAutopilotSpeedDemandVsTime   (figureNumberOffset + 23);
-            % 
-            % this.PlotRangeToGoVsTime              (figureNumberOffset + 31);
+            this.PlotPositionNEDVsTime            (figureNumberOffset + 12);
+            this.PlotVelocityNEDVsTime            (figureNumberOffset + 13);
+            this.PlotSpeedVsTime                  (figureNumberOffset + 14);
+            this.PlotAccelerationNEDVsTime        (figureNumberOffset + 15);
+            this.PlotAccelerationTBAVsTime        (figureNumberOffset + 16);
+            this.PlotAttitudeAnglesVsTime         (figureNumberOffset + 17);
+            this.PlotAttitudeRatesVsTime          (figureNumberOffset + 18);
 
+            this.PlotAutopilotAngleDemandsVsTime  (figureNumberOffset + 21);
+            this.PlotAutopilotAltitudeDemandVsTime(figureNumberOffset + 22);
+            this.PlotAutopilotSpeedDemandVsTime   (figureNumberOffset + 23);
+
+            this.PlotRangeToGoVsTime              (figureNumberOffset + 31);
+
+            %% Data vs Date Time
             this.PlotPositionLLAVsDateTime        (figureNumberOffset + 101);
 
-            %%PlotFunctions.ShowLegends();
+            this.PlotRangeToGoVsDateTime          (figureNumberOffset + 131);
+
+            %% Link the x-axes across the subplots in each figure
             %%PlotFunctions.LinkAxes();
+
+            %% Show the Plan View
+            drawnow;
+            PlotFunctions.Figure(figureNumberOffset +  1);
 
         end
 
@@ -68,14 +81,18 @@ classdef PlatformDataPlotter < handle
         %%
         function PlotPlanViewLLA(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Plan View - LLA');
+            %%
+            PlotFunctions.Figure(figureNumber, 'Map View');
 
+            PlotFunctions.TiledLayout(1, 1);
+            
+            %%
             for i=1:this.numberOfPlatforms
 
                 data        = this.platformData{i}.platformDataTable;
                 displayName = this.displayNames{i};
 
-                this.PlotPlanViewLLASingle(data, displayName);
+                geoplot(data.Latitude_deg, data.Longitude_deg, 'DisplayName', displayName);
 
                 hold on;
 
@@ -83,532 +100,174 @@ classdef PlatformDataPlotter < handle
 
             geobasemap('satellite');
 
+            title([this.simulationName, 'Map View']);
+
             legend;
-
-            title('Plan View - LLA');
-
-        end
-
-        %%
-        function PlotPlanViewLLASingle(this, data, displayName)
-
-            geoplot(data.Latitude_deg, data.Longitude_deg, 'DisplayName', displayName);
 
         end
 
         %%
         function PlotPlanViewNED_m(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Plan View - NED - m');
+            %%
+            PlotFunctions.Figure(figureNumber, 'Plan View - m');
 
-            subplot(1,1,1);
-            hold on;
-            grid on;
+            PlotFunctions.TiledLayout(1, 1, this.simulationName);
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotPlanViewNEDSingle_m(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-            xlabel('Position East (m)');
-            ylabel('Position North (m)');
-            title('Plan View - NED');
-
-        end
-
-        %%
-        function PlotPlanViewNEDSingle_m(this, data, displayName)
-
-            plot(data.PositionEast_m, data.PositionNorth_m, 'DisplayName', displayName);
+            %%
+            this.Plot('PositionEast_m', 'PositionNorth_m', 'Position East (m)', 'Position North (m)', 'Plan View - NED');
 
         end
 
         %%
         function PlotPositionLLAVsTime(this, figureNumber)
 
+            %%
             PlotFunctions.Figure(figureNumber, 'Position LLA Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotPositionLLAVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotPositionLLAVsTimeSingle(this, data, displayName)
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.Latitude_deg, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Latitude (deg)');
-            title('Latitude vs Time');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.Longitude_deg, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Longitude (deg)');
-            title('Longitude vs Time');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.Altitude_m, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Altitude (m)');
-            title('Altitude vs Time');
+            this.Plot('SimulationTime_s', 'Latitude_deg' , 'Time (s)', 'Latitude (deg)' , 'Latitude');
+            this.Plot('SimulationTime_s', 'Longitude_deg', 'Time (s)', 'Longitude (deg)', 'Longitude');
+            this.Plot('SimulationTime_s', 'Altitude_m'   , 'Time (s)', 'Altitude (m)'   , 'Altitude');
 
         end
 
         %%
         function PlotPositionNEDVsTime(this, figureNumber)
 
+            %%
             PlotFunctions.Figure(figureNumber, 'Position NED Vs Time');
 
-            for i=1:this.numberOfPlatforms
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotPositionNEDVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
+            %%
+            this.Plot('SimulationTime_s', 'PositionNorth_m', 'Time (s)', 'Position North (m)', 'Position North');
+            this.Plot('SimulationTime_s', 'PositionEast_m' , 'Time (s)', 'Position East (m)' , 'Position East');
+            this.Plot('SimulationTime_s', 'PositionDown_m' , 'Time (s)', 'Position Down (m)' , 'Position Down');
 
         end
 
         %%
-        function PlotPositionNEDVsTimeSingle(this, data, displayName)
+        function PlotVelocityNEDVsTime(this, figureNumber)
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
+            PlotFunctions.Figure(figureNumber, 'Velocity NED Vs Time - m/s');
 
-            plot(data.SimulationTime_s, data.PositionNorth_m, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Position North (m)');
-            title('Position North vs Time');
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
+            this.Plot('SimulationTime_s', 'VelocityNorth_ms', 'Time (s)', 'Velocity North (m/s)', 'Velocity North');
+            this.Plot('SimulationTime_s', 'VelocityEast_ms' , 'Time (s)', 'Velocity East (m/s)' , 'Velocity East');
+            this.Plot('SimulationTime_s', 'VelocityDown_ms' , 'Time (s)', 'Velocity Down (m/s)' , 'Velocity Down');
 
-            plot(data.SimulationTime_s, data.PositionEast_m, 'DisplayName', displayName);
+        end
 
-            xlabel('Time (s)');
-            ylabel('Position East (deg)');
-            title('Position East vs Time');
+        %%
+        function PlotSpeedVsTime(this, figureNumber)
 
             %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
+            PlotFunctions.Figure(figureNumber, 'Speed Vs Time - m/s');
 
-            plot(data.SimulationTime_s, data.PositionDown_m, 'DisplayName', displayName);
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
-            xlabel('Time (s)');
-            ylabel('Position Down (m)');
-            title('Position Down vs Time');
+            %%
+            this.Plot('SimulationTime_s', 'TotalSpeed_ms'   , 'Time (s)', 'Total Speed (m/s)'    , 'Total Speed');
+            this.Plot('SimulationTime_s', 'GroundSpeed_ms'  , 'Time (s)', 'Ground Speed (m/s)'   , 'Ground Speed');
+            this.Plot('SimulationTime_s', 'VerticalSpeed_ms', 'Time (s)', 'Vertical Speed (m/s)' , 'Vertical Speed');
 
         end
 
         %%
         function PlotAccelerationNEDVsTime(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Acceleration NED Vs Time');
+            PlotFunctions.Figure(figureNumber, 'Acceleration NED Vs Time - m/s/s');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAccelerationNEDVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAccelerationNEDVsTimeSingle(this, data, displayName)
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.AccelerationNorth_ms2, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Acceleration North (m/s/s)');
-            title('Acceleration North vs Time');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.AccelerationEast_ms2, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Acceleration East (m/s/s)');
-            title('Acceleration East vs Time');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.AccelerationDown_ms2, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Acceleration Down (m/s/s)');
-            title('Acceleration Down vs Time');
+            this.Plot('SimulationTime_s', 'AccelerationNorth_ms2', 'Time (s)', 'Acceleration North (m/s/s)', 'Acceleration North');
+            this.Plot('SimulationTime_s', 'AccelerationEast_ms2' , 'Time (s)', 'Acceleration East (m/s/s)' , 'Acceleration East');
+            this.Plot('SimulationTime_s', 'AccelerationDown_ms2' , 'Time (s)', 'Acceleration Down (m/s/s)' , 'Acceleration Down');
 
         end
 
         %%
         function PlotAccelerationTBAVsTime(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Acceleration TBA Vs Time');
+            PlotFunctions.Figure(figureNumber, 'Acceleration TBA Vs Time - m/s/s');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAccelerationTBAVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAccelerationTBAVsTimeSingle(this, data, displayName)
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.AccelerationAxial_ms2, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Acceleration Axial (m/s/s)');
-            title('Acceleration Axial vs Time');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.AccelerationLateral_ms2, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Acceleration Lateral (m/s/s)');
-            title('Acceleration Lateral vs Time');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.AccelerationVertical_ms2, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Acceleration Vertical (m/s/s)');
-            title('Acceleration Vertical vs Time');
+            this.Plot('SimulationTime_s', 'AccelerationAxial_ms2'   , 'Time (s)', 'Acceleration Axial (m/s/s)'   , 'Acceleration Axial');
+            this.Plot('SimulationTime_s', 'AccelerationLateral_ms2' , 'Time (s)', 'Acceleration Lateral (m/s/s)' , 'Acceleration Lateral');
+            this.Plot('SimulationTime_s', 'AccelerationVertical_ms2', 'Time (s)', 'Acceleration Vertical (m/s/s)', 'Acceleration Vertical');
 
         end
 
         %%
         function PlotAttitudeAnglesVsTime(this, figureNumber)
 
+            %%
             PlotFunctions.Figure(figureNumber, 'Attitude Angles Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAttitudeAnglesVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAttitudeAnglesVsTimeSingle(this, data, displayName)
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.HeadingAngle_deg, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Heading Angle (deg)');
-            title('Heading Angle vs Time');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.PitchAngle_deg, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Pitch Angle (deg)');
-            title('Pitch Angle vs Time');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.BankAngle_deg, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Bank Angle (m)');
-            title('Bank Angle vs Time');
-
+            this.Plot('SimulationTime_s', 'HeadingAngle_deg', 'Time (s)', 'Heading Angle (deg)', 'Heading Angle');
+            this.Plot('SimulationTime_s', 'PitchAngle_deg'  , 'Time (s)', 'Pitch Angle (deg)'  , 'Pitch Angle');
+            this.Plot('SimulationTime_s', 'BankAngle_deg'   , 'Time (s)', 'Bank Angle (deg)'   , 'Bank Angle');
 
         end
 
         %%
         function PlotAttitudeRatesVsTime(this, figureNumber)
 
+            %%
             PlotFunctions.Figure(figureNumber, 'Attitude Rates Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAttitudeRatesVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAttitudeRatesVsTimeSingle(this, data, displayName)
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.HeadingRate_degs, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Heading Rate (deg/s)');
-            title('Heading Rate vs Time');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.PitchRate_degs, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Pitch Rate (deg)');
-            title('Pitch Rate vs Time');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.BankRate_degs, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Bank Rate (m)');
-            title('Bank Rate vs Time');
-
+            this.Plot('SimulationTime_s', 'HeadingRate_degs', 'Time (s)', 'Heading Rate (deg/s)', 'Heading Rate');
+            this.Plot('SimulationTime_s', 'PitchRate_degs'  , 'Time (s)', 'Pitch Rate (deg/s)'  , 'Pitch Rate');
+            this.Plot('SimulationTime_s', 'BankRate_degs'   , 'Time (s)', 'Bank Rate (deg/s)'   , 'Bank Rate');
 
         end
 
         %%
         function PlotAutopilotAngleDemandsVsTime(this, figureNumber)
 
+            %%
             PlotFunctions.Figure(figureNumber, 'Autopilot Angle Demands Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAutopilotAngleDemandsVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAutopilotAngleDemandsVsTimeSingle(this, data, displayName)
-
-            displayNameDemand = displayName + " : Demand";
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.HeadingAngle_deg      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.HeadingAngleDemand_deg, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Heading Angle (deg)');
-            title('Heading Angle vs Time');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.PitchAngle_deg      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.PitchAngleDemand_deg, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Pitch Angle (deg)');
-            title('Pitch Angle vs Time');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.BankAngle_deg      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.BankAngleDemand_deg, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Bank Angle (deg)');
-            title('Bank Angle vs Time');
+            this.PlotDemand('SimulationTime_s', 'HeadingAngle_deg', 'HeadingAngleDemand_deg', 'Time (s)', 'Heading Angle (deg)', 'Heading Angle');
+            this.PlotDemand('SimulationTime_s', 'PitchAngle_deg'  , 'PitchAngleDemand_deg'  , 'Time (s)', 'Pitch Angle (deg)'  , 'Pitch Angle');
+            this.PlotDemand('SimulationTime_s', 'BankAngle_deg'   , 'BankAngleDemand_deg'   , 'Time (s)', 'Bank Angle (deg)'   , 'Bank Angle');
 
         end
 
         %%
         function PlotAutopilotAltitudeDemandVsTime(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Autopilot Altitude Demand Vs Time');
+            %%
+            PlotFunctions.Figure(figureNumber, 'Autopilot Altitude Demands Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAutopilotAltitudeDemandVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAutopilotAltitudeDemandVsTimeSingle(this, data, displayName)
-
-            displayNameDemand = displayName + " : Demand";
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.Altitude_m      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.AltitudeDemand_m, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Altitude (m)');
-            title('Altitude vs Time - m');
-
+            this.PlotDemand('SimulationTime_s', 'Altitude_m' , 'AltitudeDemand_m' , 'Time (s)', 'Altitude (m)' , 'Altitude (m)');
             axis([-inf,inf,0,inf]);
 
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.Altitude_ft      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.AltitudeDemand_ft, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Altitude (ft)');
-            title('Altitude vs Time - ft');
-
+            this.PlotDemand('SimulationTime_s', 'Altitude_ft', 'AltitudeDemand_ft', 'Time (s)', 'Altitude (ft)', 'Altitude (ft)');
             axis([-inf,inf,0,inf]);
 
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.Altitude_FL      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.AltitudeDemand_FL, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Altitude (Flight Level)');
-            title('Altitude vs Time - Flight Level');
-
+            this.PlotDemand('SimulationTime_s', 'Altitude_FL', 'AltitudeDemand_FL', 'Time (s)', 'Altitude (FL)', 'Altitude (Flight Level)');
             axis([-inf,inf,0,inf]);
 
         end
@@ -616,115 +275,29 @@ classdef PlatformDataPlotter < handle
         %%
         function PlotAutopilotSpeedDemandVsTime(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Autopilot Speed Demand Vs Time');
+            %%
+            PlotFunctions.Figure(figureNumber, 'Autopilot Speed Demands Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotAutopilotSpeedDemandVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotAutopilotSpeedDemandVsTimeSingle(this, data, displayName)
-
-            displayNameDemand = displayName + " : Demand";
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.TotalSpeed_ms      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.TotalSpeedDemand_ms, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Total Speed (m/s)');
-            title('Total Speed vs Time - m/s');
-
-            %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.TotalSpeed_kph      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.TotalSpeedDemand_kph, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Total Speed (km/h)');
-            title('Total Speed vs Time - kph');
-
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.TotalSpeed_kts      , 'DisplayName', displayName);
-
-            PlotFunctions.ColorOrderStepBack();
-
-            plot(data.SimulationTime_s, data.TotalSpeedDemand_kts, 'DisplayName', displayNameDemand, 'LineStyle', '--');
-
-            xlabel('Time (s)');
-            ylabel('Total Speed (kts)');
-            title('Total Speed vs Time - knots');
+            this.PlotDemand('SimulationTime_s', 'TotalSpeed_ms' , 'TotalSpeedDemand_ms' , 'Time (s)', 'Total Speed (m/s)', 'Total Speed (m/s)');
+            this.PlotDemand('SimulationTime_s', 'TotalSpeed_kph', 'TotalSpeedDemand_kph', 'Time (s)', 'Total Speed (kph)', 'Total Speed (kph)');
+            this.PlotDemand('SimulationTime_s', 'TotalSpeed_kts', 'TotalSpeedDemand_kts', 'Time (s)', 'Total Speed (kts)', 'Total Speed (kts)');
 
         end
 
         %%
         function PlotRangeToGoVsTime(this, figureNumber)
 
+            %%
             PlotFunctions.Figure(figureNumber, 'Range To Go Vs Time');
 
-            for i=1:this.numberOfPlatforms
-
-                data        = this.platformData{i}.platformDataTable;
-                displayName = this.displayNames{i};
-
-                this.PlotRangeToGoVsTimeSingle(data, displayName);
-
-            end
-
-            PlotFunctions.SetNumberFormatForFigure();
-
-        end
-
-        %%
-        function PlotRangeToGoVsTimeSingle(this, data, displayName)
+            PlotFunctions.TiledLayout(2, 1, this.simulationName);
 
             %%
-            subplot(2,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.RangeToGo_m, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Range To Go (m)');
-            title('Range To Go vs Time');
-
-            %%
-            subplot(2,1,2);
-            hold on;
-            grid on;
-
-            plot(data.SimulationTime_s, data.TimeToGo_s, 'DisplayName', displayName);
-
-            xlabel('Time (s)');
-            ylabel('Time To Go (m)');
-            title('Time To Go vs Time');
+            this.Plot('SimulationTime_s', 'RangeToGo_m', 'Time (s)', 'Range To Go (m)', 'Range To Go');
+            this.Plot('SimulationTime_s', 'TimeToGo_s' , 'Time (s)', 'Time To Go (s)' , 'Time To Go');
 
         end
 
@@ -735,56 +308,98 @@ classdef PlatformDataPlotter < handle
         %%
         function PlotPositionLLAVsDateTime(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, 'Position LLA Vs Time');
+            %%
+            PlotFunctions.Figure(figureNumber, 'Position LLA Vs DateTime');
 
+            PlotFunctions.TiledLayout(3, 1, this.simulationName);
+
+            %%
+            this.Plot('SimulationDateTime_UTC', 'Latitude_deg' , 'Date Time', 'Latitude (deg)' , 'Latitude');
+            this.Plot('SimulationDateTime_UTC', 'Longitude_deg', 'Date Time', 'Longitude (deg)', 'Longitude');
+            this.Plot('SimulationDateTime_UTC', 'Altitude_m'   , 'Date Time', 'Altitude (m)'   , 'Altitude');
+
+        end
+
+        %%
+        function PlotRangeToGoVsDateTime(this, figureNumber)
+
+            %%
+            PlotFunctions.Figure(figureNumber, 'Range To Go Vs DateTime');
+
+            PlotFunctions.TiledLayout(2, 1, this.simulationName);
+
+            %%
+            this.Plot('SimulationDateTime_UTC', 'RangeToGo_m', 'Date Time', 'Range To Go (m)', 'Range To Go');
+            this.Plot('SimulationDateTime_UTC', 'TimeToGo_s' , 'Date Time', 'Time To Go (s)' , 'Time To Go');
+
+        end
+
+    end
+
+    methods
+
+        %%
+        function Plot(this, xName, yName, xLabel, yLabel, titleString)
+
+            %%
+            PlotFunctions.NextTile();
+
+            %%
             for i=1:this.numberOfPlatforms
 
                 data        = this.platformData{i}.platformDataTable;
                 displayName = this.displayNames{i};
 
-                this.PlotPositionLLAVsDateTimeSingle(data, displayName);
+                xData = data.(xName);
+                yData = data.(yName);
+
+                plot(xData, yData, 'DisplayName', displayName);
 
             end
 
+            xlabel(xLabel);
+            ylabel(yLabel);
+            title(titleString);
+
             PlotFunctions.SetNumberFormatForFigure();
+
+            legend;
 
         end
 
         %%
-        function PlotPositionLLAVsDateTimeSingle(this, data, displayName)
+        function PlotDemand(this, xName, yName1, yName2, xLabel, yLabel, titleString)
 
             %%
-            subplot(3,1,1);
-            hold on;
-            grid on;
-
-            plot(data.SimulationDateTime_UTC, data.Latitude_deg, 'DisplayName', displayName);
-
-            xlabel('Date Time');
-            ylabel('Latitude (deg)');
-            title('Latitude vs Time');
+            PlotFunctions.NextTile();
 
             %%
-            subplot(3,1,2);
-            hold on;
-            grid on;
+            for i=1:this.numberOfPlatforms
 
-            plot(data.SimulationDateTime_UTC, data.Longitude_deg, 'DisplayName', displayName);
+                data        = this.platformData{i}.platformDataTable;
+                displayName = this.displayNames{i};
 
-            xlabel('Date Time');
-            ylabel('Longitude (deg)');
-            title('Longitude vs Time');
+                displayNameDemand = displayName + " : Demand";
 
-            %%
-            subplot(3,1,3);
-            hold on;
-            grid on;
+                xData = data.(xName);
+                yData1 = data.(yName1);
+                yData2 = data.(yName2);
 
-            plot(data.SimulationDateTime_UTC, data.Altitude_m, 'DisplayName', displayName);
+                plot(xData, yData1, 'DisplayName', displayName);
 
-            xlabel('Date Time');
-            ylabel('Altitude (m)');
-            title('Altitude vs Time');
+                PlotFunctions.ColorOrderStepBack();
+
+                plot(xData, yData2, 'DisplayName', displayNameDemand, 'LineStyle', '--');
+
+            end
+
+            xlabel(xLabel);
+            ylabel(yLabel);
+            title(titleString);
+
+            PlotFunctions.SetNumberFormatForFigure();
+
+            legend;
 
         end
 
