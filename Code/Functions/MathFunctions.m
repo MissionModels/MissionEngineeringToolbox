@@ -34,6 +34,13 @@ classdef MathFunctions < handle
 
         end
 
+        %%
+        function value = GetAltitudeInFeetFromFlightLevel(altitude_FL)
+
+            value = altitude_FL * 100.0;
+
+        end
+
     end
 
 end

@@ -42,7 +42,7 @@ classdef Flightpath < handle
             fd.accelerationTBA  = zeros(3,1);
             fd.attitudeAngles   = FrameFunctions.CalculateAttitudeFromVelocityVectorDeg(fd.velocityNED);
             fd.attitudeRates    = zeros(3,1);
-            fd.positionLLA      = MappingFunctions.ConvertFlatEarthToLLA(this.llaOrigin, fd.positionNED);
+            fd.positionLLA      = MappingFunctions.ConvertFlatEarthToLLA(fd.positionNED);
 
         end
 
@@ -80,7 +80,7 @@ classdef Flightpath < handle
             fd.accelerationNED  = accelerationNED;
             fd.attitudeAngles   = attitudeAngles;
             fd.attitudeRates    = attitudeRates;
-            fd.positionLLA      = MappingFunctions.ConvertFlatEarthToLLA(this.llaOrigin, fd.positionNED);
+            fd.positionLLA      = MappingFunctions.ConvertFlatEarthToLLA(fd.positionNED);
 
         end
 

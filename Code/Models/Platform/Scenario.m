@@ -92,6 +92,8 @@ classdef Scenario < handle
 
                 ps = this.platformSettings{i};
 
+                ps.UpdateSettings();
+
                 pm.AddPlatform(this.time_s, ps);
 
             end

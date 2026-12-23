@@ -18,7 +18,7 @@ ss.timeStepPlatform_s   =   0.1;
 ss.displayTimeStep_s    =  10.0;
 
 %%
-ps1 = PlatformSettings;
+ps1 = PlatformSettings();
 
 ps1.platformId         = 1001;
 ps1.platformName       = "Platform_1";
@@ -26,12 +26,15 @@ ps1.initialPositionNED = [ 1000.0, 2000.0, -5000.0]';
 ps1.initialVelocityNED = [  200.0,  100.0,    10.0]';
 
 %%
-ps2 = PlatformSettings;
+ps2 = PlatformSettings();
 
 ps2.platformId         = 1002;
 ps2.platformName       = "Platform_2";
 ps2.initialPositionNED = [ 20000.0, -10000.0, -8000.0]';
-ps2.initialVelocityNED = [  -250.0,   -100.0,   -20.0]';
+ps2.totalSpeed_ms      = 300.0;
+ps2.headingAngle_deg   = -135.0;
+ps2.pitchAngle_deg     = 10.0;
+ps2.altitude_FL        = 150;
 
 ps = {ps1, ps2};
 

@@ -46,7 +46,9 @@ classdef MappingFunctions
         end
 
         %%
-        function positionLLA = ConvertFlatEarthToLLA(llaOrigin, positionNED)
+        function positionLLA = ConvertFlatEarthToLLA(positionNED)
+
+            llaOrigin = SystemGlobals.llaOrigin.lla;
 
             [latitude_deg, longitude_deg, altitude_m] = MappingFunctions.ConvertFlatEarthToLLADeg(llaOrigin.latitude_deg, llaOrigin.longitude_deg, llaOrigin.altitude_m, positionNED(1), positionNED(2), positionNED(3));
 
@@ -100,7 +102,7 @@ classdef MappingFunctions
         %%
         function positionNED = ConvertLLAToFlatEarth(positionLLA)
 
-            llaOrigin = SystemGlobals.llaOrigin;
+            llaOrigin = SystemGlobals.llaOrigin.lla;
 
             [positionNorth_m, positionEast_m, positionDown_m] = MappingFunctions.ConvertLLAToFlatEarthDeg(llaOrigin.latitude_deg, llaOrigin.longitude_deg, llaOrigin.altitude_m, positionLLA(1), positionLLA(2), positionLLA(3));
 

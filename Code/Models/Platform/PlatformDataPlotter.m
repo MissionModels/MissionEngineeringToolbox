@@ -102,7 +102,7 @@ classdef PlatformDataPlotter < handle
 
             title([this.simulationName, 'Map View']);
 
-            legend;
+            legend('show');
 
         end
 
@@ -363,7 +363,7 @@ classdef PlatformDataPlotter < handle
 
             PlotFunctions.SetNumberFormatForFigure();
 
-            legend;
+            legend('show');
 
         end
 
@@ -399,7 +399,7 @@ classdef PlatformDataPlotter < handle
 
             PlotFunctions.SetNumberFormatForFigure();
 
-            legend;
+            legend('show');
 
         end
 
