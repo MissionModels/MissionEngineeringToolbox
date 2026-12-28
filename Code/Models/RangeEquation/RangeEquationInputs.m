@@ -57,11 +57,11 @@ classdef RangeEquationInputs < matlab.mixin.Copyable
 
             switch this.rfSystemType
 
-                case RfSystemType.Monostatic
+                case RfSystemType.MonostaticRadar
                     this.targetToReceiveRange_m   = this.transmitToTargetRange_m;
                     this.transmitToReceiveRange_m = this.transmitToTargetRange_m + this.targetToReceiveRange_m;
 
-                case RfSystemType.Bistatic
+                case RfSystemType.BistaticRadar
                     this.transmitToReceiveRange_m = this.transmitToTargetRange_m + this.targetToReceiveRange_m;
 
                 case RfSystemType.DirectLink

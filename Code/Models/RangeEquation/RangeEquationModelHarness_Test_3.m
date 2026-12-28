@@ -4,7 +4,6 @@ ClearAll();
 %%
 hi = RangeEquationModelHarnessInputs();
 
-hi.rfSystemType                = RfSystemType.Bistatic;
 hi.transmitToTargetRangeMin_m  =  5000.0;
 hi.transmitToTargetRangeMax_m  = 15000.0;
 hi.transmitToTargetRangeStep_m =  1000.0;
@@ -16,8 +15,8 @@ hi.targetToReceiveRangeStep_m  =    10.0;
 ii = RangeEquationInputs();
 
 ii.rfSystemId                      = 3;
-ii.rfSystemName                    = "Radar 3 : Bistatic";
-ii.rfSystemType                    = RfSystemType.Bistatic;
+ii.rfSystemName                    = "Radar 3 : Bistatic Radar";
+ii.rfSystemType                    = RfSystemType.BistaticRadar;
 ii.rfFrequency_Hz                  = 9.4e9;
 ii.systemLosses_dB                 = 3.0;
 ii.transmitPower_W                 = 400.0;

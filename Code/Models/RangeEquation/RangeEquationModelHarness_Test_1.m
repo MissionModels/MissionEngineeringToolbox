@@ -12,8 +12,8 @@ hi.transmitToTargetRangeStep_m =   1000.0;
 ii = RangeEquationInputs();
 
 ii.rfSystemId                      = 1;
-ii.rfSystemName                    = "Radar 1 : Monstatic";
-ii.rfSystemType                    = RfSystemType.Monostatic;
+ii.rfSystemName                    = "Radar 1 : Monstatic Radar";
+ii.rfSystemType                    = RfSystemType.MonostaticRadar;
 ii.rfFrequency_Hz                  = 9.4e9;
 ii.systemLosses_dB                 = 3.0;
 ii.transmitPower_W                 = 8000.0;

@@ -14,29 +14,30 @@ classdef SignalPlotter < handle
             this.PlotIQVsSampleNumber(figureNumberOffset + 1);
             this.PlotIQVsTime        (figureNumberOffset + 2);
 
+            PlotFunctions.ShowLegends();
+            PlotFunctions.LinkAxes();
+
         end
 
         %%
         function PlotIQVsSampleNumber(this, figureNumber)
 
-            PlotFunctions.Figure(figureNumber, "IQ vs Sample Rate");
+            n = 0:this.signal.numberOfSamples-1;
+
+            PlotFunctions.Figure(figureNumber, "IQ vs Sample Number");
 
             PlotFunctions.TiledLayout(2, 1, "IQ vs Sample Rate");
 
-            nexttile();
-            hold on; 
-            grid on;
-
-            plot(this.signal.I, "DisplayName", this.signal.signalName);
+            PlotFunctions.NextTile();
+ 
+            plot(n, this.signal.I, "DisplayName", this.signal.signalName);
 
             xlabel("Sample Number");
             ylabel("I");
 
-            nexttile();
-            hold on; 
-            grid on;
+            PlotFunctions.NextTile();
 
-            plot(this.signal.I, "DisplayName", this.signal.signalName);
+            plot(n, this.signal.Q, "DisplayName", this.signal.signalName);
 
             xlabel("Sample Number");
             ylabel("Q");
@@ -63,7 +64,7 @@ classdef SignalPlotter < handle
             hold on; 
             grid on;
 
-            plot(this.signal.t, this.signal.I, "DisplayName", this.signal.signalName);
+            plot(this.signal.t, this.signal.Q, "DisplayName", this.signal.signalName);
 
             xlabel("Time (s)");
             ylabel("Q");

@@ -1,4 +1,4 @@
-classdef Signal < handle
+classdef Signal < matlab.mixin.Copyable
 
     properties
 
@@ -45,6 +45,8 @@ classdef Signal < handle
             this.t = t;
             this.x = x;
 
+            this.signalName = "";
+
         end
 
         %%
@@ -55,6 +57,51 @@ classdef Signal < handle
             sp.signal = this;
 
             sp.PlotSignal(figureNumberOffset)
+
+        end
+
+        %%
+        function ScaleSignal(this, x)
+
+            this.x = this.x * x;
+
+        end
+
+        %%
+        function TimeShift(this, t)
+
+            this.t = this.t + t;
+
+        end
+
+    end
+
+    methods 
+
+        %%
+        function s = plus(s1, s2)
+
+            if (~isequal(s1, s2))
+                error('s1 and s2 must have the same times');
+            end
+
+            y = s1.x + s2.x;
+
+            s = Signal(s1.t, y);
+
+        end
+
+        %%
+        function s = times(s1, x)
+
+            s = Signal(s1.t, s1.x * x);
+            
+        end
+
+        %%
+        function s = mtimes(s1, x)
+
+            s = Signal(s1.t, s1.x * x);
 
         end
 
