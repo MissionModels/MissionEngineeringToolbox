@@ -3,7 +3,7 @@ classdef SignalGenerator < handle
     methods (Static)
 
         %%
-        function s = GenerateRectangularPulseSingle(sampleRate_Hz, startTime_s, endTime_s, pulseWidth_s, pulseStartTime_s)
+        function s = GenerateRectangularPulseSingle(sampleRate_Hz, startTime_s, endTime_s, pulseStartTime_s, pulseWidth_s)
 
             sampleStep_s = 1/sampleRate_Hz;
 
@@ -24,28 +24,43 @@ classdef SignalGenerator < handle
         end
 
         %%
-        function s = GenerateRectangularPulseTrain(sampleRate_Hz, startTime_s, endTime_s, pulseWidths_s, pulseStartTimes_s)
+        function s = GenerateRectangularPulseTrain(sampleRate_Hz, startTime_s, endTime_s, pulseFirstTime_s, pulseLastTime_s, pulseWidths_s, pulseRepetitionFrequencies_Hz)
 
             sampleStep_s = 1/sampleRate_Hz;
 
-            pulseEndTimes_s = pulseStartTimes_s + pulseWidths_s;
-
-            t = startTime_s:sampleStep_s:endTime_s;
+            t = (startTime_s:sampleStep_s:endTime_s)';
 
             t(end) = [];
 
             x = zeros(numel(t), 1);
 
-            nPulses = numel(pulseWidths_s);
+            pulseStartTime_s = max(startTime_s, pulseFirstTime_s);
 
-            for i=1:nPulses
+            index = 0;
 
-                pulseStartTime_s = pulseStartTimes_s(i);
-                pulseEndTime_s   = pulseEndTimes_s(i);
+            while (true)
+
+                index = index + 1;
+
+                pulseWidth_s                = MathFunctions.GetModValue(pulseWidths_s                , index);
+                pulseRepetitionFrequency_Hz = MathFunctions.GetModValue(pulseRepetitionFrequencies_Hz, index);
+                pulseRepetitionInterval_Hz  = 1/pulseRepetitionFrequency_Hz;
+
+                pulseEndTime_s = pulseStartTime_s + pulseWidth_s;
     
+                if (pulseEndTime_s > pulseLastTime_s)
+                    break;
+                end
+
+                if (pulseEndTime_s > endTime_s)
+                    break;
+                end
+
                 indices = t >= pulseStartTime_s & t < pulseEndTime_s;
     
                 x(indices) = 1;
+
+                pulseStartTime_s = pulseStartTime_s + pulseRepetitionInterval_Hz;
 
             end
 

@@ -42,6 +42,8 @@ classdef SignalPlotter < handle
             xlabel("Sample Number");
             ylabel("Q");
 
+            PlotFunctions.SetNumberFormatForFigure();
+
         end
 
         %%

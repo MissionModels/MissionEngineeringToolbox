@@ -41,6 +41,17 @@ classdef MathFunctions < handle
 
         end
 
+        %%
+        function y = GetModValue(x, index)
+
+            nValues = numel(x);
+
+            modIndex = mod(index-1, nValues) + 1;
+
+            y = x(modIndex);
+
+        end
+
     end
 
 end

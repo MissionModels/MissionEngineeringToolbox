@@ -63,7 +63,7 @@ classdef Signal < matlab.mixin.Copyable
         %%
         function ScaleSignal(this, x)
 
-            this.x = this.x * x;
+            this.x = this.x .* x;
 
         end
 
