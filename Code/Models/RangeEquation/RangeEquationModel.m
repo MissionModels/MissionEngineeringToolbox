@@ -37,6 +37,10 @@ classdef RangeEquationModel < handle
             o.atmosphericLossTransmitToTarget_dB = RangeEquationFunctions.GetAtmosphericLossOneWay_dB(ii.atmosphericLossOneWay_dB_per_km, ii.transmitToTargetRange_m);
             o.atmosphericLossTargetToReceive_dB  = RangeEquationFunctions.GetAtmosphericLossOneWay_dB(ii.atmosphericLossOneWay_dB_per_km, ii.targetToReceiveRange_m);
 
+            if (ii.rfSystemType == RfSystemType.DirectLink)
+                o.atmosphericLossTargetToReceive_dB   = 0.0;
+            end
+
             o.atmosphericLossTransmitToReceive_dB = o.atmosphericLossTransmitToTarget_dB + o.atmosphericLossTargetToReceive_dB;
 
             o.Update();

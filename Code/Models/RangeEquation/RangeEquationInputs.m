@@ -65,9 +65,8 @@ classdef RangeEquationInputs < matlab.mixin.Copyable
                     this.transmitToReceiveRange_m = this.transmitToTargetRange_m + this.targetToReceiveRange_m;
 
                 case RfSystemType.DirectLink
-                    this.targetToReceiveRange_m   = 0.0;
-                    this.targetRCS_m2             = 0.0;
-                    this.transmitToReceiveRange_m = this.transmitToTargetRange_m + this.targetToReceiveRange_m;
+                    this.targetToReceiveRange_m   = this.transmitToTargetRange_m;
+                    this.transmitToReceiveRange_m = this.transmitToTargetRange_m;
 
                 otherwise
                     error("Undefined RfSystemType");

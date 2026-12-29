@@ -29,15 +29,15 @@ classdef RangeEquationDataPlotter < handle
 
             this.displayName = this.inputs.rfSystemName + this.extraDisplayNameText;
 
-            this.PlotSNRVsRange_dB               (figureNumberOffset + 1);
-            this.PlotPowerVsRange_dBW            (figureNumberOffset + 2);
-            this.PlotPowerVsRange_dBmW           (figureNumberOffset + 3);
-            this.PlotAtmosphericLossVsRange_dB   (figureNumberOffset + 4);
+            this.PlotSNRVsRange_dB               (figureNumberOffset + 11);
+            this.PlotPowerVsRange_dBW            (figureNumberOffset + 12);
+            this.PlotPowerVsRange_dBmW           (figureNumberOffset + 13);
+            this.PlotAtmosphericLossVsRange_dB   (figureNumberOffset + 14);
 
-            this.PlotSNRVsLogRange_dB            (figureNumberOffset + 11);
-            this.PlotPowerVsLogRange_dBW         (figureNumberOffset + 12);
-            this.PlotPowerVsLogRange_dBmW        (figureNumberOffset + 13);
-            this.PlotAtmosphericLossVsLogRange_dB(figureNumberOffset + 14);
+            this.PlotSNRVsLogRange_dB            (figureNumberOffset + 21);
+            this.PlotPowerVsLogRange_dBW         (figureNumberOffset + 22);
+            this.PlotPowerVsLogRange_dBmW        (figureNumberOffset + 23);
+            this.PlotAtmosphericLossVsLogRange_dB(figureNumberOffset + 24);
 
             PlotFunctions.ShowLegends();
 
@@ -136,20 +136,24 @@ classdef RangeEquationDataPlotter < handle
             yData1 = this.dataTable.AtmosphericLossTransmitToReceive_dB;
             yData2 = this.dataTable.AtmosphericLossTransmitToTarget_dB;
             yData3 = this.dataTable.AtmosphericLossTargetToReceive_dB;
-            
+
             displayName1 = this.displayName + " : Total";
             displayName2 = this.displayName + " : Tx To Target";
             displayName3 = this.displayName + " : Target To Rx";
 
             plot(rangeData, yData1, DisplayName=displayName1);
 
-            PlotFunctions.ColorOrderStepBack();
+            if (this.inputs.rfSystemType == RfSystemType.BistaticRadar)
 
-            plot(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
+                PlotFunctions.ColorOrderStepBack();
 
-            PlotFunctions.ColorOrderStepBack();
+                plot(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
 
-            plot(rangeData, yData3, DisplayName=displayName3, LineStyle="-.");
+                PlotFunctions.ColorOrderStepBack();
+
+                plot(rangeData, yData3, DisplayName=displayName3, LineStyle="-.");
+
+            end
 
             xlabel(rangeLabel);
             ylabel("Atmospheric Loss (dB)");
@@ -173,7 +177,7 @@ classdef RangeEquationDataPlotter < handle
 
             xlabel(rangeLabel);
             ylabel("Signal To Noise Ratio (dBW)");
-            title("Signal To Noise Ratio vs Range - dBW");
+            title("Signal To Noise Ratio vs Log Range - dBW");
 
         end
 
@@ -201,7 +205,7 @@ classdef RangeEquationDataPlotter < handle
 
             xlabel(rangeLabel);
             ylabel("Power (dBW)");
-            title("Power vs Range - dBW");
+            title("Power vs Log Range - dBW");
 
         end
 
@@ -229,7 +233,7 @@ classdef RangeEquationDataPlotter < handle
 
             xlabel(rangeLabel);
             ylabel("Power (dBmW)");
-            title("Power vs Range - dBmW");
+            title("Power vs Log Range - dBmW");
 
         end
 
@@ -243,7 +247,7 @@ classdef RangeEquationDataPlotter < handle
             yData1 = this.dataTable.AtmosphericLossTransmitToReceive_dB;
             yData2 = this.dataTable.AtmosphericLossTransmitToTarget_dB;
             yData3 = this.dataTable.AtmosphericLossTargetToReceive_dB;
-            
+
             displayName1 = this.displayName + " : Total";
             displayName2 = this.displayName + " : Tx To Target";
             displayName3 = this.displayName + " : Target To Rx";
@@ -253,17 +257,21 @@ classdef RangeEquationDataPlotter < handle
             hold on;
             grid on;
 
-            PlotFunctions.ColorOrderStepBack();
+            if (this.inputs.rfSystemType == RfSystemType.BistaticRadar)
 
-            semilogx(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
+                PlotFunctions.ColorOrderStepBack();
 
-            PlotFunctions.ColorOrderStepBack();
+                semilogx(rangeData, yData2, DisplayName=displayName2, LineStyle="--");
 
-            semilogx(rangeData, yData3, DisplayName=displayName3, LineStyle="-.");
+                PlotFunctions.ColorOrderStepBack();
+
+                semilogx(rangeData, yData3, DisplayName=displayName3, LineStyle="-.");
+
+            end
 
             xlabel(rangeLabel);
             ylabel("Atmospheric Loss (dB)");
-            title("Atmospheric Loss vs Range - dB");
+            title("Atmospheric Loss vs Log Range - dB");
 
         end
 
@@ -274,7 +282,7 @@ classdef RangeEquationDataPlotter < handle
             rangeLabel = "Range (m)";
 
             isPlotRange_km = max(rangeData) > 5000;
-                
+
             if (isPlotRange_km)
                 rangeData = rangeData / 1000.0;
                 rangeLabel = "Range (km)";

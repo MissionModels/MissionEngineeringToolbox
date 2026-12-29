@@ -166,6 +166,8 @@ classdef PlotFunctions < handle
 
             ax = PlotFunctions.FindAllAxes();
 
+            ax = flipud(ax);
+
             PlotFunctions.ShowLegendsForAxes(ax);
 
         end

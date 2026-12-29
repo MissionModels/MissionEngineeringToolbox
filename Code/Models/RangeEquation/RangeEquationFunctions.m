@@ -9,8 +9,13 @@ classdef RangeEquationFunctions < handle
 
             txToTargetRange_m = ii.transmitToTargetRange_m;
             targetToRxRange_m = ii.targetToReceiveRange_m;
+            txToRxRange_m     = ii.transmitToTargetRange_m;
 
-            signalPower_W = RangeEquationFunctions.GetSignalPowerRadar_W(rangeEquationInputs, txToTargetRange_m, targetToRxRange_m);
+            if (ii.rfSystemType == RfSystemType.DirectLink)
+                signalPower_W = RangeEquationFunctions.GetSignalPowerDirectLink_W(rangeEquationInputs, txToRxRange_m);
+            else
+                signalPower_W = RangeEquationFunctions.GetSignalPowerRadar_W(rangeEquationInputs, txToTargetRange_m, targetToRxRange_m);
+            end
 
         end
 
@@ -33,6 +38,27 @@ classdef RangeEquationFunctions < handle
              atmosphericLossFactor = db2pow(atmosphericLoss_dB);
 
              signalPower_W = signalPower_W / atmosphericLossFactor;
+
+        end
+
+        %%
+        function signalPower_W = GetSignalPowerDirectLink_W(rangeEquationInputs, txToRxRange_m)
+
+            ii = rangeEquationInputs;
+
+            num = ii.transmitPower_W * ii.transmitAntennaGain * ii.receiveAntennaGain;
+
+            pathLoss = (4*pi*txToRxRange_m/ii.rfWavelength_m)^2;
+
+            den = pathLoss * ii.systemLosses;
+
+            signalPower_W = num / den;
+
+            atmosphericLoss_dB = RangeEquationFunctions.GetAtmosphericLossOneWay_dB(ii.atmosphericLossOneWay_dB_per_km, txToRxRange_m);
+
+            atmosphericLossFactor = db2pow(atmosphericLoss_dB);
+
+            signalPower_W = signalPower_W / atmosphericLossFactor;
 
         end
 
