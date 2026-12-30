@@ -61,16 +61,32 @@ classdef Signal < matlab.mixin.Copyable
         end
 
         %%
-        function ScaleSignal(this, x)
+        function ApplyAmplitudeScaling(this, x)
 
             this.x = this.x .* x;
 
         end
 
         %%
-        function TimeShift(this, t)
+        function ApplyTimeShiftToTime(this, t)
 
             this.t = this.t + t;
+
+        end
+
+        %%
+        function ApplyTimeShiftToValues(this, t)
+
+            nSamplesShift = round(t / this.sampleStep_s);
+
+            leadingZeros  = zeros( nSamplesShift, 1);
+            trailingZeros = zeros(-nSamplesShift, 1);
+
+            value = [leadingZeros; this.x; trailingZeros];
+
+            value(this.numberOfSamples+1:end) = [];
+
+            this.x = value;
 
         end
 
@@ -81,7 +97,7 @@ classdef Signal < matlab.mixin.Copyable
         %%
         function s = plus(s1, s2)
 
-            if (~isequal(s1, s2))
+            if (~isequal(s1.t, s2.t))
                 error('s1 and s2 must have the same times');
             end
 

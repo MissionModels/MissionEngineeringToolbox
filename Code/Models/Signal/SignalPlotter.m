@@ -28,14 +28,14 @@ classdef SignalPlotter < handle
 
             PlotFunctions.TiledLayout(2, 1, "IQ vs Sample Rate");
 
-            PlotFunctions.NextTile();
+            PlotFunctions.NextTile(1);
  
             plot(n, this.signal.I, "DisplayName", this.signal.signalName);
 
             xlabel("Sample Number");
             ylabel("I");
 
-            PlotFunctions.NextTile();
+            PlotFunctions.NextTile(2);
 
             plot(n, this.signal.Q, "DisplayName", this.signal.signalName);
 
@@ -53,7 +53,7 @@ classdef SignalPlotter < handle
 
             PlotFunctions.TiledLayout(2, 1, "IQ vs Time");
 
-            nexttile();
+            PlotFunctions.NextTile(1);
             hold on; 
             grid on;
 
@@ -62,7 +62,7 @@ classdef SignalPlotter < handle
             xlabel("Time (s)");
             ylabel("I");
 
-            nexttile();
+            PlotFunctions.NextTile(2);
             hold on; 
             grid on;
 
