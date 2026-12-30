@@ -237,13 +237,14 @@ classdef PlotFunctions < handle
         %%
         function t = TiledLayout(m, n, title)
 
-            %% Check if tiled layout of required size already exists in figure: is so do nothing:
-            requiredGridSize = [m, n];
-            
-            f = gcf;
-
-            if (~isempty(f.Children) && isequal(f.Children.GridSize, requiredGridSize))
-                return;
+            try
+                %% Check if tiled layout of required size already exists in figure: if so do nothing:
+                requiredGridSize = [m, n];
+                f = gcf;
+                if isequal(f.Children.GridSize, requiredGridSize)
+                    return;
+                end
+            catch
             end
 
             if (nargin < 3)
@@ -269,7 +270,11 @@ classdef PlotFunctions < handle
         %%
         function NextTile(n)
 
-            nexttile(n);
+            if (nargin > 0)
+                nexttile(n);
+            else
+                nexttile();
+            end
 
             hold on;
             grid on;

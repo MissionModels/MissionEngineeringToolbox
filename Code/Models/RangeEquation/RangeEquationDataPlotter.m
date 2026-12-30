@@ -48,9 +48,9 @@ classdef RangeEquationDataPlotter < handle
 
             PlotFunctions.Figure(figureNumber, "Signal To Noise Ratio Vs Range - dBW");
 
-            subplot(1,1,1);
-            hold on;
-            grid on;
+            PlotFunctions.TiledLayout(1, 1, "");
+
+            PlotFunctions.NextTile(1);
 
             [rangeData, rangeLabel]  = this.GetRangeData();
 
@@ -69,9 +69,9 @@ classdef RangeEquationDataPlotter < handle
 
             PlotFunctions.Figure(figureNumber, "Powers Vs Range - dBW");
 
-            subplot(1,1,1);
-            hold on;
-            grid on;
+            PlotFunctions.TiledLayout(1, 1, "");
+
+            PlotFunctions.NextTile(1);
 
             [rangeData, rangeLabel]  = this.GetRangeData();
 
@@ -98,9 +98,9 @@ classdef RangeEquationDataPlotter < handle
 
             PlotFunctions.Figure(figureNumber, "Powers Vs Range - dBmW");
 
-            subplot(1,1,1);
-            hold on;
-            grid on;
+            PlotFunctions.TiledLayout(1, 1, "");
+
+            PlotFunctions.NextTile(1);
 
             [rangeData, rangeLabel]  = this.GetRangeData();
 
@@ -127,9 +127,9 @@ classdef RangeEquationDataPlotter < handle
 
             PlotFunctions.Figure(figureNumber, "Atmospheric Loss Vs Range - dB");
 
-            subplot(1,1,1);
-            hold on;
-            grid on;
+            PlotFunctions.TiledLayout(1, 1, "");
+
+            PlotFunctions.NextTile(1);
 
             [rangeData, rangeLabel]  = this.GetRangeData();
 
@@ -166,6 +166,8 @@ classdef RangeEquationDataPlotter < handle
 
             PlotFunctions.Figure(figureNumber, "Signal To Noise Ratio Vs Log Range - dBW");
 
+            PlotFunctions.TiledLayout(1, 1, "");
+            
             [rangeData, rangeLabel]  = this.GetRangeData();
 
             yData = this.dataTable.SignalToNoiseRatio_dBW;
@@ -185,6 +187,8 @@ classdef RangeEquationDataPlotter < handle
         function PlotPowerVsLogRange_dBW(this, figureNumber)
 
             PlotFunctions.Figure(figureNumber, "Powers Vs Log Range - dBW");
+
+            PlotFunctions.TiledLayout(1, 1, "");
 
             [rangeData, rangeLabel]  = this.GetRangeData();
 
@@ -214,6 +218,8 @@ classdef RangeEquationDataPlotter < handle
 
             PlotFunctions.Figure(figureNumber, "Powers Vs Log Range - dBmW");
 
+            PlotFunctions.TiledLayout(1, 1, "");
+
             [rangeData, rangeLabel]  = this.GetRangeData();
 
             yData1 = this.dataTable.SignalPower_dBmW;
@@ -241,6 +247,8 @@ classdef RangeEquationDataPlotter < handle
         function PlotAtmosphericLossVsLogRange_dB(this, figureNumber)
 
             PlotFunctions.Figure(figureNumber, "Atmospheric Loss Vs Log Range - dB");
+
+            PlotFunctions.TiledLayout(1, 1, "");
 
             [rangeData, rangeLabel]  = this.GetRangeData();
 
