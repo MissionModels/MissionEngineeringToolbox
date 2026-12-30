@@ -115,6 +115,22 @@ classdef PulseGeneratorHarness < handle
 
         end
 
+        %%
+        function s = GenerateSignal(this, sampleRate_Hz, startTime_s, endTime_s, rfFrequencyOffset_Hz, isAddNoise, noisePower_dB)
+
+            s = SignalGenerator.GenerateSignalFromPulseDescriptors(sampleRate_Hz, startTime_s, endTime_s, rfFrequencyOffset_Hz, this.pulseDescriptorTableCombined);
+
+            s.signalName           = "Combined Signal";
+            s.rfFrequencyOffset_Hz = rfFrequencyOffset_Hz;
+
+            if (isAddNoise)
+                sn = SignalGenerator.GenerateNoiseSignal(sampleRate_Hz, startTime_s, endTime_s, noisePower_dB);
+            end
+
+            s.x = s.x + sn.x;
+
+        end
+
     end
 
 end
